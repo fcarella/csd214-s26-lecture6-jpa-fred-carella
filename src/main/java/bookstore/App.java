@@ -75,6 +75,8 @@ public class App {
             System.out.println("2. Add Magazine");
             System.out.println("3. Add DiscMag");
             System.out.println("4. Add Ticket");
+            System.out.println("5. Add Tire"); // <--- ADD THIS LINE
+            System.out.println("6. Add Battery"); // <--- ADD THIS LINE
             System.out.println("99. Exit");
 
             try {
@@ -93,6 +95,8 @@ public class App {
                 case 2: item = new Magazine(); break;
                 case 3: item = new DiscMag(); break;
                 case 4: item = new Ticket(); break;
+                case 5: item = new Tire(); break; // <--- ADD THIS LINE
+                case 6: item = new Battery(); break; // <--- ADD THIS LINE
                 default: System.out.println("Invalid selection."); continue;
             }
 
@@ -111,6 +115,8 @@ public class App {
             entity = ((Magazine) item).toEntity();
         } else if (item instanceof Ticket) {
             entity = ((Ticket) item).toEntity();
+        } else if (item instanceof Battery) {
+            entity = ((Battery) item).toEntity();
         }
 
         if (entity != null) {
@@ -139,6 +145,8 @@ public class App {
             System.out.println("3. Magazines Only");
             System.out.println("4. DiscMags Only");
             System.out.println("5. Tickets Only");
+            System.out.println("6. Tires Only"); // <--- ADD THIS LINE
+            System.out.println("7. Batteries Only"); // <--- ADD THIS LINE
             System.out.println("99. Exit");
 
             try {
@@ -158,6 +166,8 @@ public class App {
                 case 3: filterClass = MagazineEntity.class; break;
                 case 4: filterClass = DiscMagEntity.class; break;
                 case 5: filterClass = TicketEntity.class; break;
+                case 6: filterClass = TireEntity.class; break; // <--- ADD THIS LINE
+                case 7: filterClass = BatteryEntity.class; break; // <--- ADD THIS LINE
                 default: System.out.println("Invalid selection."); continue;
             }
 
@@ -186,7 +196,12 @@ public class App {
             System.out.println(Magazine.fromEntity((MagazineEntity) entity));
         } else if (entity instanceof TicketEntity) {
             System.out.println(Ticket.fromEntity((TicketEntity) entity));
+        } else if (entity instanceof BatteryEntity) {
+            System.out.println(Battery.fromEntity((BatteryEntity) entity));
+        } else if (entity instanceof TireEntity) {
+            System.out.println(Tire.fromEntity((TireEntity) entity));
         }
+
     }
 
     public void editItem() {
@@ -224,7 +239,12 @@ public class App {
                     Ticket dto = Ticket.fromEntity((TicketEntity) entity);
                     dto.edit(this.input);
                     em.merge(dto.toEntity());
+                } else if (entity instanceof BatteryEntity) {
+                    Battery dto = Battery.fromEntity((BatteryEntity) entity);
+                    dto.edit(this.input);
+                    em.merge(dto.toEntity());
                 }
+
 
                 em.getTransaction().commit();
                 System.out.println("Successfully merged updates to the database via JPA.");
@@ -302,7 +322,12 @@ public class App {
                     Ticket dto = Ticket.fromEntity((TicketEntity) entity);
                     cashTill.sellItem(dto);
                     em.merge(dto.toEntity());
+                } else if (entity instanceof BatteryEntity) {
+                    Battery dto = Battery.fromEntity((BatteryEntity) entity);
+                    cashTill.sellItem(dto);
+                    em.merge(dto.toEntity());
                 }
+
 
                 em.getTransaction().commit();
             }
@@ -362,6 +387,23 @@ public class App {
                 t.setDescription("Concert: " + faker.rockBand().name());
                 t.setPrice(faker.number().randomDouble(2, 50, 150));
                 em.persist(t);
+
+                // 5. Seed Tire (Automotive Department)
+                TireEntity tire = new TireEntity(
+                        faker.company().name() + " Tires",        // manufacturer
+                        faker.number().randomDouble(2, 80, 350),  // price
+                        faker.number().numberBetween(15, 22)      // diameter
+                );
+                em.persist(tire);
+
+                // 6. Seed Battery (Automotive Department - New In-Class Exercise)
+                BatteryEntity battery = new BatteryEntity(
+                        faker.company().name() + " Batteries",    // manufacturer
+                        faker.number().randomDouble(2, 100, 250), // price
+                        faker.number().numberBetween(500, 950)    // Cold Cranking Amps (CCA)
+                );
+                em.persist(battery);
+
             }
             em.getTransaction().commit();
             System.out.println("Seeding complete. Products persisted directly to MySQL disk volume.");
@@ -390,7 +432,10 @@ public class App {
                 pojo = Magazine.fromEntity((MagazineEntity) entity);
             } else if (entity instanceof TicketEntity) {
                 pojo = Ticket.fromEntity((TicketEntity) entity);
+            } else if (entity instanceof BatteryEntity) {
+                pojo = Battery.fromEntity((BatteryEntity) entity);
             }
+
 
             // Check logically if this database item matches the expected item
             if (pojo != null && pojo.equals(item)) {

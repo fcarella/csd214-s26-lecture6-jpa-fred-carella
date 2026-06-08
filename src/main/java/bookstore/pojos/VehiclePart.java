@@ -3,6 +3,9 @@ package bookstore.pojos;
 import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * DTO for {@link bookstore.entities.VehiclePartEntity}
+ */
 public abstract class VehiclePart extends Product {
     private String manufacturer;
     private double price;

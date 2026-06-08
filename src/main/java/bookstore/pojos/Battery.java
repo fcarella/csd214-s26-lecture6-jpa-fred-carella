@@ -1,8 +1,13 @@
 package bookstore.pojos;
 
+import bookstore.entities.BatteryEntity;
+
 import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * DTO for {@link BatteryEntity}
+ */
 public class Battery extends VehiclePart{
     private int coldCrankingAmps;
 
@@ -64,5 +69,28 @@ public class Battery extends VehiclePart{
     @Override
     public void sellItem() {
         System.out.println("Selling a Battery");
+    }
+
+    // Add to src/main/java/bookstore/pojos/Battery.java
+
+    public bookstore.entities.BatteryEntity toEntity() {
+        bookstore.entities.BatteryEntity entity = new bookstore.entities.BatteryEntity();
+        entity.setId(this.getDbId()); // Inherited from Product DTO
+        entity.setProductId(this.getProductId()); // Inherited from Product DTO
+        entity.setManufacturer(this.getManufacturer()); // Inherited from VehiclePart DTO
+        entity.setPrice(this.getPrice()); // Inherited from VehiclePart DTO
+        entity.setColdCrankingAmps(this.getColdCrankingAmps());
+        return entity;
+    }
+
+    public static Battery fromEntity(bookstore.entities.BatteryEntity entity) {
+        Battery battery = new Battery(
+                entity.getManufacturer(),
+                entity.getPrice(),
+                entity.getColdCrankingAmps()
+        );
+        battery.setDbId(entity.getId());
+        battery.setProductId(entity.getProductId());
+        return battery;
     }
 }

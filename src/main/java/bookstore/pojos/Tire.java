@@ -1,8 +1,13 @@
 package bookstore.pojos;
 
+import bookstore.entities.TireEntity;
+
 import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * DTO for {@link bookstore.entities.TireEntity}
+ */
 public class Tire extends VehiclePart{
     private int diameter;
 
@@ -68,5 +73,27 @@ public class Tire extends VehiclePart{
     @Override
     public void sellItem() {
         System.out.println("Selling a Tire");
+    }
+
+    // Add to src/main/java/bookstore/pojos/Tire.java
+    public TireEntity toEntity() {
+        TireEntity entity = new TireEntity();
+        entity.setId(this.getDbId()); // Map base long ID
+        entity.setProductId(this.getProductId()); // Map base String UUID
+        entity.setManufacturer(this.getManufacturer());
+        entity.setPrice(this.getPrice());
+        entity.setDiameter(this.getDiameter());
+        return entity;
+    }
+
+    public static Tire fromEntity(TireEntity entity) {
+        Tire tire = new Tire(
+                entity.getManufacturer(),
+                entity.getPrice(),
+                entity.getDiameter()
+        );
+        tire.setDbId(entity.getId());
+        tire.setProductId(entity.getProductId());
+        return tire;
     }
 }
